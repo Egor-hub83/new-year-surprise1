@@ -23,13 +23,7 @@
       <div class="eyebrow"><span class="sparkle">✧</span> ОДНАЖДЫ ПОД НОВЫЙ ГОД</div>
       <h1>Твоя история<br><em>начинается здесь</em></h1>
       <p class="lead">Выбери детали — и загляни в собственную новогоднюю сказку, где тебя уже ждут ёлка, подарки и верный пушистый друг.</p>
-      <div class="intro-art" aria-hidden="true">
-        <div class="moon"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
-        <div class="tree tree-one"><i></i><i></i><i></i><b>✦</b></div>
-        <div class="tree tree-two"><i></i><i></i><i></i><b>✧</b></div>
-        <div class="gift gift-one"></div><div class="gift gift-two"></div>
-        <div class="intro-caption">THE MAGIC IS YOURS</div>
-      </div>
+      <div class="intro-art" aria-label="Зимняя новогодняя деревня с надписью С Новым годом" role="img"></div>
       <button class="primary" id="startBtn">Создать мою сказку <span>→</span></button>
       <div class="tiny-note">Бесплатно · Без регистрации · Фото не отправляется на сервер</div>
     </section>
@@ -53,7 +47,7 @@
             <select id="petType" name="petType">
               <option value="🐱">Кошка</option><option value="🐶">Собака</option>
               <option value="🐹">Хомяк</option><option value="🐰">Кролик</option>
-              <option value="🐟">Рыбки</option><option value="🦜">Попугай</option>
+              <option value="🦜">Попугай</option>
               <option value="🐢">Черепаха</option><option value="🐴">Лошадь</option>
               <option value="🐾">Другое</option>
             </select>
@@ -71,31 +65,11 @@
           </div>
         </div>
         <div class="field">
-          <label>Выбери атмосферу своей сказки</label>
-          <div class="style-grid">
-            <label class="style-card selected"><input type="radio" name="style" value="realistic" checked>
-              <span class="style-preview realistic"></span><b>Реалистичная</b><small>Как в кино</small>
-            </label>
-            <label class="style-card"><input type="radio" name="style" value="3d">
-              <span class="style-preview cartoon"></span><b>Мультфильм 3D</b><small>Добрая анимация</small>
-            </label>
-            <label class="style-card"><input type="radio" name="style" value="anime">
-              <span class="style-preview anime"></span><b>Аниме</b><small>Зимняя фантазия</small>
-            </label>
-            <label class="style-card"><input type="radio" name="style" value="clay">
-              <span class="style-preview clay"></span><b>Пластилиновый</b><small>Игрушечный мир</small>
-            </label>
-            <label class="style-card"><input type="radio" name="style" value="watercolor">
-              <span class="style-preview watercolor"></span><b>Акварель</b><small>Нежная сказка</small>
-            </label>
-          </div>
-        </div>
-        <div class="field">
           <label for="facePhoto">Твоё фото <span class="optional">необязательно</span></label>
           <div class="upload-box">
             <input id="facePhoto" type="file" accept="image/png,image/jpeg,image/webp">
             <span class="upload-icon">＋</span>
-            <span><b>Добавить фото лица</b><small id="fileHint">Если не добавлять — будет сказочный аватар</small></span>
+            <span><b>Добавить фото лица</b><small id="fileHint">Лицо появится на персонаже; фото останется на устройстве</small></span>
           </div>
           <p class="privacy">🔒 Фото обрабатывается только в твоём браузере и не загружается на сайт.</p>
         </div>
@@ -108,15 +82,12 @@
 
     <section class="result-section hidden" id="resultSection">
       <div class="result-top"><span class="section-kicker">ТВОЯ НОВОГОДНЯЯ ИСТОРИЯ</span><button class="text-button" id="editBtn">Изменить детали ↗</button></div>
-      <div class="scene" id="scene">
-        <div class="scene-stars"></div><div class="scene-moon"></div>
-        <div class="aurora"></div>
+      <div class="scene st-realistic" id="scene">
+        <div class="scene-photo" aria-hidden="true"></div>
+        <div class="scene-vignette" aria-hidden="true"></div>
         <div class="scene-copy"><span>СЕГОДНЯ СЛУЧИЛОСЬ ЧУДО</span><h2 id="greetingTitle">С Новым годом!</h2><p id="greetingText"></p></div>
-        <div class="big-tree"><div class="star-top">✦</div><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="trunk"></div><div class="tree-lights">✧　·　✦　·　✧</div></div>
-        <div class="person-wrap"><div class="hat" id="hat"></div><div class="person" id="person"><span class="face-emoji">☺</span></div><div class="scarf"></div></div>
-        <div class="pet-wrap"><div class="pet-emoji" id="petEmoji">🐱</div><div class="pet-label" id="petLabel"></div></div>
-        <div class="present p1">🎁</div><div class="present p2">🎁</div><div class="present p3">🎁</div>
-        <div class="ground"></div>
+        <div class="person-wrap" id="personWrap"><img class="character-art" src="winter-person.webp" alt="Персонаж в зимней одежде"><span class="hat-accent" id="hat"></span><img class="face-photo" id="facePhotoPreview" alt="Твоё лицо" hidden></div>
+        <div class="pet-wrap"><img class="pet-image" id="petImage" src="pet-cat.webp" alt="Питомец в зимнем шарфе"><div class="pet-label" id="petLabel"></div></div>
         <div class="scene-bottom">✧ ПУСТЬ СБУДЕТСЯ САМОЕ ДОБРОЕ ✧</div>
       </div>
       <div class="result-message"><h3 id="messageTitle">С праздником!</h3><p id="messageBody"></p></div>

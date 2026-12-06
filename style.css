@@ -12,3 +12,64 @@ footer{text-align:center;color:#6e849a;font-size:10px;padding:0 20px 30px;letter
 
 .top-tools{display:flex;align-items:center;gap:14px}.music-toggle{border:1px solid #496079;background:#10263b;color:#e8d6ae;border-radius:20px;padding:8px 12px;font:600 10px Manrope;cursor:pointer;white-space:nowrap}.music-toggle:hover{border-color:var(--gold);background:#1a344c}
 @media(max-width:650px){.top-tools{gap:8px}.top-note{display:none}.music-toggle{font-size:9px;padding:8px 10px}}
+
+/* Cinematic illustrated winter scene */
+.intro-art{background-image:linear-gradient(180deg,rgba(5,16,30,.08),rgba(5,16,30,.12)),url('winter-scene.webp');background-size:cover;background-position:center 55%;box-shadow:inset 0 0 70px #06132355,0 12px 35px #0005}
+.intro-art>*:not(.intro-caption){display:none!important}
+.intro-caption{position:absolute;left:0;right:0;bottom:15px;color:#fff4d8;text-shadow:0 2px 12px #071526;font-size:10px;letter-spacing:4px;font-weight:800}
+.scene{height:clamp(460px,58vw,620px);background:#071526;overflow:hidden}
+.scene-photo{position:absolute;inset:0;background-image:url('winter-scene.webp');background-size:cover;background-position:center 56%;transform:scale(1.015);animation:scene-breathe 24s ease-in-out infinite alternate}
+.scene-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,12,24,.34),transparent 36%,rgba(3,12,24,.08) 65%,rgba(3,12,24,.45)),linear-gradient(90deg,rgba(3,12,24,.15),transparent 35%,transparent 70%,rgba(3,12,24,.12));z-index:1;pointer-events:none}
+.scene:after{display:none}
+.scene-copy{top:clamp(22px,4vw,42px);left:14px;right:14px;z-index:4}
+.scene-copy span{color:#ffe5ad;text-shadow:0 2px 10px #000}
+.scene-copy h2{color:#fff8e9;text-shadow:0 3px 22px #000b}
+.scene-copy p{color:#fff;text-shadow:0 2px 10px #000}
+.person-wrap{z-index:3;bottom:clamp(56px,8vw,82px);left:calc(50% - 155px)}
+.person{background:linear-gradient(120deg,#dce8ee,#fff 48%,#b5c8d2);box-shadow:0 10px 24px #06132399}
+.pet-wrap{z-index:4;bottom:clamp(66px,9vw,88px);left:calc(50% + 78px)}
+.scene-bottom{z-index:4;bottom:17px;color:#fff4d8;text-shadow:0 2px 9px #000;letter-spacing:2px}
+@keyframes scene-breathe{from{transform:scale(1.015)}to{transform:scale(1.07)}}
+@media(max-width:650px){
+ .intro-art{height:190px;background-position:58% center}
+ .scene{height:min(76svh,570px);min-height:450px}
+ .scene-photo{background-position:58% center}
+ .scene-copy{top:22px}
+ .person-wrap{left:calc(50% - 132px);bottom:62px;transform:scale(.82);transform-origin:bottom}
+ .pet-wrap{left:calc(50% + 56px);bottom:68px;transform:scale(.82);transform-origin:bottom}
+ .scene-bottom{font-size:7px;letter-spacing:1.4px}
+}
+@media(max-width:380px){.scene-copy h2{font-size:27px}.scene-copy span{font-size:8px;letter-spacing:2px}.person-wrap{left:calc(50% - 124px);transform:scale(.74)}.pet-wrap{left:calc(50% + 48px);transform:scale(.74)}}
+@media(prefers-reduced-motion:reduce){.scene-photo{animation:none}}
+
+/* New Year title card: the sign says only 'С Новым годом!' */
+.intro-art{background-image:linear-gradient(180deg,rgba(5,16,30,.02),rgba(5,16,30,.08)),url('winter-start.webp');background-size:cover;background-position:center 50%;}
+.intro-caption{display:none}
+/* Uploaded portrait is displayed as the character's face, not stretched over the coat. */
+.person{overflow:visible}
+.person img{position:absolute;top:-34px;left:11px;width:44px;height:44px;object-fit:cover;object-position:center 35%;border-radius:50%;border:2px solid #f5e8cb;box-shadow:0 2px 12px #06132399}
+.face-emoji{position:absolute;top:-32px;left:23px;font-size:34px}
+
+
+/* Real illustrated character and selectable photorealistic pets */
+.person-wrap{width:clamp(150px,22vw,220px);height:clamp(300px,44vw,430px);left:clamp(5%,calc(50% - 285px),22%);bottom:clamp(18px,4vw,36px);transform:none;}
+.character-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 18px #06132388);animation:character-arrive .8s ease-out both;}
+.hat-accent{position:absolute;z-index:2;left:28%;top:5%;width:35%;height:5%;border-radius:50% 50% 28% 28%;background:var(--hat-color,#e85d75);border:2px solid #fff1d2;box-shadow:0 3px 8px #0007;transform:rotate(-5deg);opacity:.94;}
+.face-photo{position:absolute;z-index:3;left:25%;top:9.5%;width:26%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 32%;border:3px solid #f7e8c8;box-shadow:0 3px 14px #061323bb;background:#d9e3e8;}
+.face-photo[hidden]{display:none}
+.pet-wrap{width:clamp(105px,17vw,170px);min-width:0;left:auto;right:clamp(6%,calc(50% - 360px),22%);bottom:clamp(24px,5vw,45px);display:flex;flex-direction:column;align-items:center;gap:4px;}
+.pet-image{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;filter:drop-shadow(0 10px 12px #06132388);animation:pet-arrive .75s ease-out both,bob 3s ease-in-out 1s infinite;}
+.pet-label{padding:4px 10px;border-radius:20px;background:#071526a8;border:1px solid #fff5;font-size:11px;}
+@keyframes character-arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pet-arrive{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){
+ .person-wrap{width:clamp(126px,35vw,175px);height:clamp(270px,67vw,350px);left:3%;bottom:22px;}
+ .pet-wrap{width:clamp(92px,27vw,132px);right:4%;bottom:28px;}
+ .pet-image{max-height:170px;}
+ .face-photo{border-width:2px;}
+ .hat-accent{border-width:1px;}
+ .scene-copy{left:10%;right:10%;}
+ .scene-copy h2{font-size:clamp(25px,6vw,34px);}
+}
+@media(max-width:380px){.person-wrap{left:1%;width:124px;height:265px;bottom:22px}.pet-wrap{right:1%;width:94px;bottom:28px}.pet-image{max-height:135px}.pet-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.character-art,.pet-image{animation:none}}

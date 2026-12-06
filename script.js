@@ -16,7 +16,7 @@ document.querySelectorAll('input[name="style"]').forEach(input => {
 });
 $("facePhoto").addEventListener("change", (event) => {
   const file = event.target.files && event.target.files[0];
-  if (!file) { $("fileHint").textContent = "Если не добавлять — будет сказочный аватар"; return; }
+  if (!file) { $("fileHint").textContent = "Лицо появится на персонаже; фото останется на устройстве"; return; }
   if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
     event.target.value = ""; $("fileHint").textContent = "Выбери JPG, PNG или WebP"; return;
   }
@@ -36,7 +36,7 @@ $("storyForm").addEventListener("submit", (event) => {
     petName: String(data.get("petName") || "").trim(),
     pet: String(data.get("petType") || "🐾"),
     color: String(data.get("hatColor") || "#e85d75"),
-    style: String(data.get("style") || "realistic")
+    style: "realistic"
   };
   if (!currentStory.name || !currentStory.petName) return;
   renderStory();
@@ -51,22 +51,31 @@ function renderStory() {
   $("greetingText").textContent = `Сегодня твоя собственная зимняя сказка.`;
   $("messageTitle").textContent = `С праздником, ${s.name}!`;
   $("messageBody").textContent = `Пусть 2027 год принесёт тебе много радости, ярких открытий, верных друзей и исполнения желаний. А ${s.petName} пусть найдёт под ёлкой самый вкусный подарок!`;
-  $("petEmoji").textContent = s.pet;
+  const petAssets = {
+    "🐱": ["pet-cat.webp", "Кошка"],
+    "🐶": ["pet-dog.webp", "Собака"],
+    "🐹": ["pet-hamster.webp", "Хомяк"],
+    "🐰": ["pet-rabbit.webp", "Кролик"],
+    "🦜": ["pet-parrot.webp", "Попугай"],
+    "🐢": ["pet-turtle.webp", "Черепаха"],
+    "🐴": ["pet-horse.webp", "Лошадь"],
+    "🐾": ["pet-puppy.webp", "Питомец"]
+  };
+  const petAsset = petAssets[s.pet] || petAssets["🐾"];
+  $("petImage").src = petAsset[0];
+  $("petImage").alt = petAsset[1] + " в новогоднем шарфе";
   $("petLabel").textContent = s.petName;
-  $("hat").style.background = s.color;
+  $("hat").style.setProperty("--hat-color", s.color);
   const scene = $("scene");
   scene.classList.remove("st-realistic","st-3d","st-anime","st-clay","st-watercolor");
   scene.classList.add("st-" + s.style);
-  const person = $("person");
-  person.innerHTML = "";
+  const facePreview = $("facePhotoPreview");
   if (photoUrl) {
-    const img = document.createElement("img");
-    img.src = photoUrl; img.alt = "Твоё загруженное фото";
-    person.appendChild(img);
+    facePreview.src = photoUrl;
+    facePreview.hidden = false;
   } else {
-    const face = document.createElement("span");
-    face.className = "face-emoji"; face.textContent = "☺";
-    person.appendChild(face);
+    facePreview.removeAttribute("src");
+    facePreview.hidden = true;
   }
   // Replay the scene animation without reloading the page.
   scene.animate([{opacity:.55,transform:"scale(.985)"},{opacity:1,transform:"scale(1)"}],{duration:650,easing:"ease-out"});
@@ -94,68 +103,31 @@ $("shareBtn").addEventListener("click", async () => {
 window.addEventListener("beforeunload", () => { if (photoUrl) URL.revokeObjectURL(photoUrl); });
 
 
-// Original synthesized winter chime melody. Audio starts only after a tap.
-let audioContext = null;
-let musicTimer = null;
-let musicOn = false;
-let noteIndex = 0;
-const melody = [659.25, 783.99, 987.77, 783.99, 880.00, 1046.50, 987.77, 783.99,
-                659.25, 783.99, 880.00, 783.99, 587.33, 659.25, 783.99, 659.25];
-function playBell(frequency, startAt, duration = 0.48, volume = 0.045) {
-  if (!audioContext) return;
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const overtone = audioContext.createOscillator();
-  const overtoneGain = audioContext.createGain();
-  osc.type = "sine"; osc.frequency.setValueAtTime(frequency, startAt);
-  overtone.type = "sine"; overtone.frequency.setValueAtTime(frequency * 2.01, startAt);
-  gain.gain.setValueAtTime(0.0001, startAt);
-  gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.018);
-  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-  overtoneGain.gain.setValueAtTime(0.0001, startAt);
-  overtoneGain.gain.exponentialRampToValueAtTime(volume * 0.18, startAt + 0.015);
-  overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration * 0.65);
-  osc.connect(gain).connect(audioContext.destination);
-  overtone.connect(overtoneGain).connect(audioContext.destination);
-  osc.start(startAt); overtone.start(startAt);
-  osc.stop(startAt + duration + 0.03); overtone.stop(startAt + duration + 0.03);
-}
-function playNextNote() {
-  if (!musicOn || !audioContext) return;
-  const now = audioContext.currentTime;
-  const freq = melody[noteIndex % melody.length];
-  playBell(freq, now, 0.55, 0.035);
-  if (noteIndex % 4 === 0) playBell(freq * 0.5, now + 0.04, 0.8, 0.012);
-  noteIndex++;
-}
+// User-provided Jingle Bells track. Playback starts only after a user tap.
+const holidayMusic = new Audio("jingle-bells.mp3");
+holidayMusic.loop = true;
+holidayMusic.preload = "metadata";
+holidayMusic.volume = 0.45;
+
 async function toggleMusic() {
   const button = $("musicToggle");
-  if (!musicOn) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) {
-      button.textContent = "Музыка недоступна";
-      return;
-    }
+  if (holidayMusic.paused) {
     try {
-      audioContext = audioContext || new AudioCtx();
-      if (audioContext.state === "suspended") await audioContext.resume();
-      musicOn = true;
+      await holidayMusic.play();
       button.textContent = "♫ Музыка: вкл.";
       button.setAttribute("aria-pressed", "true");
       button.setAttribute("aria-label", "Выключить новогоднюю музыку");
-      playNextNote();
-      musicTimer = window.setInterval(playNextNote, 520);
     } catch (error) {
-      button.textContent = "Не удалось включить";
+      button.textContent = "Нажми ещё раз";
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", "Включить новогоднюю музыку");
     }
   } else {
-    musicOn = false;
-    window.clearInterval(musicTimer);
-    musicTimer = null;
-    if (audioContext && audioContext.state === "running") await audioContext.suspend();
+    holidayMusic.pause();
     button.textContent = "♫ Музыка: выкл.";
     button.setAttribute("aria-pressed", "false");
     button.setAttribute("aria-label", "Включить новогоднюю музыку");
   }
 }
+
 $("musicToggle").addEventListener("click", toggleMusic);
