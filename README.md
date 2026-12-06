@@ -1,37 +1,18 @@
-# New Year Surprise 2027
+# New Year Surprise — Realistic Customizer v4
 
-Персональная новогодняя открытка на чистых HTML, CSS и JavaScript. Подходит для GitHub Pages.
+## Files
+- `index.html` — page structure and form.
+- `style.css` — responsive layout and character overlays.
+- `script.js` — story logic, music, hat selection, and local face processing.
+- `hat-*.png` — six separate transparent knitted hat illustrations.
+- `winter-*.webp` — winter backgrounds and character art.
+- `pet-*.webp` — pet illustrations.
+- `jingle-bells.mp3` — user-provided music.
 
-## Файлы
-- `index.html` — разметка и анкета
-- `style.css` — оформление и анимации
-- `script.js` — персонализация, фото в браузере, повторный просмотр, поделиться и оригинальная мелодия на Web Audio
+## Face photo
+When a user selects a photo, MediaPipe Face Detector is loaded in the browser and detects the face. The face is cropped into a soft oval and placed over the character's face. The photo itself is not uploaded to a server. The detector code and model are downloaded from their public CDNs; therefore, first-time face detection requires an internet connection. If the detector cannot load, the page uses a centered crop fallback and displays a status message.
 
-## Публикация через GitHub Pages
-1. Создай новый публичный репозиторий, например `new-year-surprise`.
-2. Загрузи в корень репозитория `index.html`, `style.css`, `script.js` и папку `assets`.
-3. Открой **Settings → Pages**.
-4. В разделе **Build and deployment** выбери **Deploy from a branch**.
-5. Выбери ветку `main` и папку `/ (root)`, затем нажми **Save**.
-6. Подожди завершения публикации. GitHub покажет адрес сайта в разделе Pages.
+This is a local face crop/overlay, not a generative face-swap or identity-transfer model. For best alignment, use a clear, front-facing photo with one face.
 
-## Важное о фото и данных
-- Анкета не отправляется на сервер и не сохраняется в базе.
-- Фото выбирается локально, отображается через временный URL браузера и не загружается в GitHub.
-- При перезагрузке страницы персональная сцена сбрасывается.
-- Не проси одноклассников загружать чужие фотографии без разрешения.
-- Сайт использует Google Fonts через интернет; при отсутствии сети будут системные шрифты.
-
-## Ограничения текущей версии
-Выбор стиля меняет цветовую атмосферу CSS-сцены, но не создаёт отдельную фотореалистичную AI-картинку. Все эффекты и аудиофайл Jingle Bells работают без API и дополнительных сервисов. Музыка запускается только после нажатия кнопки пользователем.
-
-
-## Музыка
-Файл `jingle-bells.mp3` должен находиться рядом с `index.html`, `style.css` и `script.js`. Музыка запускается только после нажатия кнопки «Музыка» и повторяется по кругу. Это соответствует ограничениям автозапуска в современных браузерах.
-
-
-## Реалистичные иллюстрации
-
-В проект добавлены отдельные WEBP-иллюстрации персонажа и питомцев (`winter-person.webp`, `pet-*.webp`).
-Фото лица по-прежнему обрабатывается локально в браузере: оно не отправляется на сервер.
-Музыкальный файл `jingle-bells.mp3` запускается только после нажатия кнопки «Музыка».
+## Publish
+Upload all files in this folder to the root of the GitHub Pages repository, keeping filenames and folder structure unchanged.

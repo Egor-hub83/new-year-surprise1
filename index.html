@@ -55,13 +55,13 @@
         </div>
         <div class="field">
           <label>Цвет твоей новогодней шапки</label>
-          <div class="color-options" role="radiogroup" aria-label="Любимый цвет">
-            <label class="color-choice"><input type="radio" name="hatColor" value="#e85d75" checked><span style="--swatch:#e85d75"></span><small>Розовый</small></label>
-            <label class="color-choice"><input type="radio" name="hatColor" value="#4b91e2"><span style="--swatch:#4b91e2"></span><small>Голубой</small></label>
-            <label class="color-choice"><input type="radio" name="hatColor" value="#49a77c"><span style="--swatch:#49a77c"></span><small>Зелёный</small></label>
-            <label class="color-choice"><input type="radio" name="hatColor" value="#e5ae45"><span style="--swatch:#e5ae45"></span><small>Жёлтый</small></label>
-            <label class="color-choice"><input type="radio" name="hatColor" value="#a27ad8"><span style="--swatch:#a27ad8"></span><small>Фиолетовый</small></label>
-            <label class="color-choice"><input type="radio" name="hatColor" value="#f0eee8"><span style="--swatch:#f0eee8"></span><small>Белый</small></label>
+          <div class="hat-options" role="radiogroup" aria-label="Выбор шапки">
+            <label class="hat-choice"><input type="radio" name="hatColor" value="red" checked><img src="hat-red.png" alt="Красная вязаная шапка"><small>Красная</small></label>
+            <label class="hat-choice"><input type="radio" name="hatColor" value="blue"><img src="hat-blue.png" alt="Синяя вязаная шапка"><small>Синяя</small></label>
+            <label class="hat-choice"><input type="radio" name="hatColor" value="green"><img src="hat-green.png" alt="Зелёная вязаная шапка"><small>Зелёная</small></label>
+            <label class="hat-choice"><input type="radio" name="hatColor" value="yellow"><img src="hat-yellow.png" alt="Жёлтая вязаная шапка"><small>Жёлтая</small></label>
+            <label class="hat-choice"><input type="radio" name="hatColor" value="purple"><img src="hat-purple.png" alt="Фиолетовая вязаная шапка"><small>Фиолетовая</small></label>
+            <label class="hat-choice"><input type="radio" name="hatColor" value="white"><img src="hat-white.png" alt="Белая вязаная шапка"><small>Белая</small></label>
           </div>
         </div>
         <div class="field">
@@ -69,9 +69,9 @@
           <div class="upload-box">
             <input id="facePhoto" type="file" accept="image/png,image/jpeg,image/webp">
             <span class="upload-icon">＋</span>
-            <span><b>Добавить фото лица</b><small id="fileHint">Лицо появится на персонаже; фото останется на устройстве</small></span>
+            <span><b>Добавить фото лица</b><small id="fileHint">ИИ найдёт лицо и аккуратно разместит его на персонаже</small></span>
           </div>
-          <p class="privacy">🔒 Фото обрабатывается только в твоём браузере и не загружается на сайт.</p>
+          <p class="privacy">🔒 Фото обрабатывается в браузере. Для распознавания лица загружается модель MediaPipe, само фото на сервер не отправляется.</p><div class="face-status" id="faceStatus" aria-live="polite">После выбора фото лицо будет найдено автоматически.</div>
         </div>
         <div class="form-actions">
           <button type="button" class="secondary" id="backBtn">Назад</button>
@@ -86,7 +86,7 @@
         <div class="scene-photo" aria-hidden="true"></div>
         <div class="scene-vignette" aria-hidden="true"></div>
         <div class="scene-copy"><span>СЕГОДНЯ СЛУЧИЛОСЬ ЧУДО</span><h2 id="greetingTitle">С Новым годом!</h2><p id="greetingText"></p></div>
-        <div class="person-wrap" id="personWrap"><img class="character-art" src="winter-person.webp" alt="Персонаж в зимней одежде"><span class="hat-accent" id="hat"></span><img class="face-photo" id="facePhotoPreview" alt="Твоё лицо" hidden></div>
+        <div class="person-wrap" id="personWrap"><img class="character-art" src="winter-person.webp" alt="Персонаж в зимней одежде"><img class="hat-image" id="hatImage" src="hat-red.png" alt="Выбранная красная шапка"><img class="face-photo" id="facePhotoPreview" alt="Вырезанное лицо" hidden></div>
         <div class="pet-wrap"><img class="pet-image" id="petImage" src="pet-cat.webp" alt="Питомец в зимнем шарфе"><div class="pet-label" id="petLabel"></div></div>
         <div class="scene-bottom">✧ ПУСТЬ СБУДЕТСЯ САМОЕ ДОБРОЕ ✧</div>
       </div>
